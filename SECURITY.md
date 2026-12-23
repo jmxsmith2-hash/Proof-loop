@@ -44,5 +44,7 @@ loop files it makes stay in `~/.proofloop`. It doesn't need an account or a serv
   read that file can read them.
 - **The always-on server** (`proofloop printers serve`, or Docker) is a separate listener, on port
   8484 by default. Run it only on a network you trust, and set `app_token` in `settings.json`.
+  Without a token it answers only to IP addresses and home-network names, takes changes only from
+  its own page, and gives or restores a backup only on the computer it runs on.
 
 ProofLoop doesn't protect against software already running as your user on your computer.

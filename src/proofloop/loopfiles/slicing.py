@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from proofloop.check.slicer import PresetLibrary, Slicer, find_slicer, slice_model, write_presets
-from proofloop.core import printers
+from proofloop.core import printers, zips
 from proofloop.core.config import ConfigError
 from proofloop.loopfiles import threemf
 
@@ -278,6 +278,8 @@ def sliced_name(name: str) -> str:
 def as_project(data: bytes, nozzle_flow: str = "") -> bytes:
     """A project 3MF ready to slice: any old slice left out, and the nozzle flow set if asked."""
     zin = zipfile.ZipFile(io.BytesIO(data))
+    if zips.too_big(zin):
+        raise threemf.PlateFileError("this 3MF unpacks to more than 2 GB, so it isn't opened")
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as out:
         for n in zin.namelist():
@@ -298,7 +300,10 @@ def as_project(data: bytes, nozzle_flow: str = "") -> bytes:
 def project_flow(data: bytes) -> str:
     """The nozzle flow a project is set up for, or ``""``."""
     try:
-        cfg = json.loads(zipfile.ZipFile(io.BytesIO(data)).read("Metadata/project_settings.config"))
+        z = zipfile.ZipFile(io.BytesIO(data))
+        if zips.too_big(z):
+            return ""
+        cfg = json.loads(z.read("Metadata/project_settings.config"))
     except (KeyError, ValueError, zipfile.BadZipFile):
         return ""
     return _first(cfg.get("nozzle_volume_type") or cfg.get("default_nozzle_volume_type"))

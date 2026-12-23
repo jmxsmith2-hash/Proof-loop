@@ -115,6 +115,7 @@ def cmd_serve(a) -> int:
     import uvicorn
 
     from proofloop.app.loop_server import create_app
+    from proofloop.app.serve_guard import protect
 
     app = App(home())
     url = f"http://{'localhost' if a.host in ('0.0.0.0', '127.0.0.1') else a.host}:{a.port}"
@@ -127,7 +128,7 @@ def cmd_serve(a) -> int:
         except (webbrowser.Error, OSError):  # no browser (Docker, a server): fine
             pass
     try:
-        uvicorn.run(create_app(app), host=a.host, port=a.port, log_level="warning")
+        uvicorn.run(protect(create_app(app), app), host=a.host, port=a.port, log_level="warning")
     finally:
         app.shutdown()
     return 0
