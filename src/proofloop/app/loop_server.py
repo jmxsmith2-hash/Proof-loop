@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
 import json
 import logging
 from pathlib import Path
@@ -30,7 +31,7 @@ def create_app(app: App, allow_send: bool = True) -> FastAPI:
         if not token:
             return
         given = (authorization or "").removeprefix("Bearer ").strip() or request.query_params.get("token", "")
-        if given != token:
+        if not hmac.compare_digest(given.encode(), token.encode()):
             raise HTTPException(401, "this ProofLoop needs its access token")
 
     guard = [Depends(auth)]

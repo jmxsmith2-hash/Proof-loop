@@ -22,6 +22,7 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 
+from proofloop.core import zips
 from proofloop.core.config import ConfigError
 
 LAYER_MARKERS = ("; CHANGE_LAYER", ";LAYER_CHANGE", ";LAYER:")
@@ -357,6 +358,8 @@ def read_gcode(path: Path | str, plate: int | None = None) -> GcodeTrace:
 
 def _read_3mf_plate(path: Path, plate: int | None) -> GcodeTrace:
     with zipfile.ZipFile(path) as z:
+        if zips.too_big(z):
+            raise ConfigError(f"{path.name} unpacks to more than 2 GB, so it isn't opened")
         plates = sorted((int(m.group(1)), n) for n in z.namelist()
                         if (m := re.match(r"^/?Metadata/plate_(\d+)\.gcode$", n)))
         if not plates:

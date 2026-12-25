@@ -17,7 +17,7 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from proofloop.core import printers
+from proofloop.core import printers, zips
 
 _PLATE_RE = re.compile(r"^Metadata/plate_(\d+)\.gcode$")
 # One plate's own entries: G-code and checksum, pictures and plate settings (plate_2.png, top_2.png, ...)
@@ -123,8 +123,12 @@ def loads(raw: bytes, name: str = "", plate: int | None = None) -> SlicedFile:
         )
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            if zips.too_big(z):
+                raise PlateFileError("this 3MF unpacks to more than 2 GB, so it isn't opened")
             order = z.namelist()
             entries = {n: z.read(n) for n in order}
+    except PlateFileError:
+        raise
     except (zipfile.BadZipFile, ValueError, OSError, EOFError) as e:
         raise PlateFileError(f"the file is damaged or not a complete 3MF ({e}); export it again") from e
     plates = sorted(int(m.group(1)) for n in order if (m := _PLATE_RE.match(n)))

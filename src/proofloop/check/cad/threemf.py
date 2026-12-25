@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 import numpy as np
 import trimesh
 
+from proofloop.core import zips
 from proofloop.core.config import ConfigError
 
 CORE = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
@@ -35,6 +36,8 @@ def _matrix(text: str | None) -> np.ndarray:
 class _Package:
     def __init__(self, path: Path):
         self.zip = zipfile.ZipFile(path)
+        if zips.too_big(self.zip):
+            raise ConfigError("this 3MF unpacks to more than 2 GB, so it isn't opened")
         self.names = {n.lstrip("/").lower(): n for n in self.zip.namelist()}
         self.models: dict[str, tuple[ET.Element, float]] = {}
 
