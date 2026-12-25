@@ -31,19 +31,19 @@ classifiers = [
 ]
 dependencies = [
     "pydantic>=2.14.4",
-    "pyyaml>=6.0.4",
+    "pyyaml>=6.0.5",
     "jinja2>=3.1",
     "numpy>=1.26",
     "scipy>=1.11",
     "pillow>=10",
-    "trimesh>=5.2.2",
-    "typer>=0.29.3",
-    "fastapi>=0.165.2",
-    "uvicorn>=0.56.0",
-    "python-multipart>=0.0.34",
+    "trimesh>=5.2.6",
+    "typer>=0.29.5",
+    "fastapi>=0.168.4",
+    "uvicorn>=0.58.0",
+    "python-multipart>=0.0.37",
     "paho-mqtt>=2.2.0",
     "cryptography>=51.0.1",  # the pretend printers' certificates (proofloop try)
-    "qrcode>=7.4",                                                         # pairing a phone
+    "qrcode>=8.3.1",                                                         # pairing a phone
     "pystray>=0.19; sys_platform == 'win32' or sys_platform == 'darwin'",  # the icon next to the clock
 ]
 
@@ -56,9 +56,9 @@ Documentation = "https://github.com/jmxsmith2-hash/Proof-loop/tree/main/docs"
 
 [project.optional-dependencies]
 step = ["cascadio>=0.0.13"]  # read STEP files directly (otherwise export STL/3MF/OBJ from your CAD tool)
-anthropic = ["anthropic>=2.18.0"]  # optional: Claude for personas and product predictions
+anthropic = ["anthropic>=2.24.0"]  # optional: Claude for personas and product predictions
 all = ["proofloop[step]"]
-dev = ["pytest>=9.2.0", "pytest-cov>=7.1.0", "httpx>=0.29.0", "ruff>=0.17.6", "mypy>=2.4.1"]
+dev = ["pytest>=9.2.0", "pytest-cov>=7.1.0", "httpx>=0.29.0", "ruff>=0.17.8", "mypy>=2.5.0"]
 
 [project.scripts]
 proofloop = "proofloop.cli:main"
