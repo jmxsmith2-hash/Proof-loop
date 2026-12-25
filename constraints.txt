@@ -18,15 +18,15 @@ colorama==0.4.6 ; sys_platform == 'win32'
     #   typer
 cryptography==51.0.1
     # via proofloop (pyproject.toml)
-fastapi==0.165.2
+fastapi==0.168.4
     # via proofloop (pyproject.toml)
 h11==0.16.0
     # via uvicorn
-idna==3.21
+idna==3.22
     # via anyio
 jinja2==3.1.6
     # via proofloop (pyproject.toml)
-markdown-it-py==4.3.0
+markdown-it-py==4.4.0
     # via rich
 markupsafe==3.0.4
     # via jinja2
@@ -42,7 +42,7 @@ numpy==2.5.4 ; python_full_version >= '3.12'
     #   proofloop (pyproject.toml)
     #   scipy
     #   trimesh
-opentelemetry-api==1.46.1
+opentelemetry-api==1.46.2
     # via fastapi
 paho-mqtt==2.2.0
     # via proofloop (pyproject.toml)
@@ -58,7 +58,7 @@ pydantic==2.14.4
     #   fastapi
 pydantic-core==2.50.5
     # via pydantic
-pygments==2.21.0
+pygments==2.21.1
     # via rich
 pyobjc-core==13.1 ; sys_platform == 'darwin'
     # via
@@ -70,11 +70,11 @@ pyobjc-framework-quartz==13.1 ; sys_platform == 'darwin'
     # via pystray
 pystray==0.19.5 ; sys_platform == 'darwin' or sys_platform == 'win32'
     # via proofloop (pyproject.toml)
-python-multipart==0.0.34
+python-multipart==0.0.37
     # via proofloop (pyproject.toml)
-pyyaml==6.0.4
+pyyaml==6.0.5
     # via proofloop (pyproject.toml)
-qrcode==8.2
+qrcode==8.3.1
     # via proofloop (pyproject.toml)
 rich==15.0.0
     # via typer
@@ -86,11 +86,11 @@ shellingham==1.5.4
     # via typer
 six==1.17.0 ; sys_platform == 'darwin' or sys_platform == 'win32'
     # via pystray
-starlette==1.10.0
+starlette==1.11.2
     # via fastapi
-trimesh==5.2.2
+trimesh==5.2.6
     # via proofloop (pyproject.toml)
-typer==0.29.3
+typer==0.29.5
     # via proofloop (pyproject.toml)
 typing-extensions==4.16.0
     # via
@@ -105,5 +105,5 @@ typing-inspection==0.4.5
     # via
     #   fastapi
     #   pydantic
-uvicorn==0.56.0
+uvicorn==0.58.0
     # via proofloop (pyproject.toml)
